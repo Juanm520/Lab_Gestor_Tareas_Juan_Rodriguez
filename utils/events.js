@@ -10,6 +10,15 @@ export const EVENTS = {
     TASK_UPDATED: 'task:updated',
     // Tarea eliminada con excusa (detail: la excusa creada).
     TASK_DELETED: 'task:deleted',
+    // Sincronizacion con el servidor.
+    // La cola de cambios pendientes cambio (pide sincronizar).
+    OUTBOX_CHANGED: 'sync:outbox-changed',
+    // Llegaron datos del servidor y la cache local se actualizo.
+    DATA_SYNCED: 'sync:data-synced',
+    // Estado de la conexion (detail: { online, pending }).
+    SYNC_STATUS: 'sync:status',
+    // El servidor rechazo un cambio (detail: { message }).
+    SYNC_ERROR: 'sync:error',
 }
 
 // Evento con datos opcionales.

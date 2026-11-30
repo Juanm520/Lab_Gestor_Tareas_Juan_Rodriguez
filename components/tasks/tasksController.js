@@ -1,12 +1,12 @@
 import { renderTodayTask } from "./renderTasks.js";
-import { getTasksLocalStorage } from "../../services/tasksInlocalStorage.js";
-import { getExcusesLocalStorage } from "../../services/excusesInLocalStorage.js";
+import { getTasks } from "../../services/tasksRepository.js";
+import { getExcuses } from "../../services/excusesRepository.js";
 
 export function tasksController(tasksHTML) {
     // Obtiene las tareas.
-    const tasks = getTasksLocalStorage()
+    const tasks = getTasks()
     // Obtiene las excusas (tareas eliminadas).
-    const excuses = getExcusesLocalStorage()
+    const excuses = getExcuses()
 
     // Titulos de los Containers de las tareas y Containers.
     const containerLatestTasks = tasksHTML.querySelector('[data-latest-tasks]')
@@ -26,12 +26,13 @@ export function tasksController(tasksHTML) {
         `${actualDate.toLocaleString('es-ES', { day: 'numeric', month: 'long' })}`
 
     // tareas de ayer.
-    const latesTasks = tasks.filter(task => task.createdAt.getDate() === yesterday.getDate())
+    // toDateString compara dia, mes y año (getDate solo comparaba el dia del mes).
+    const latesTasks = tasks.filter(task => task.createdAt.toDateString() === yesterday.toDateString())
     const latestExcuses = excuses.filter(excuse => excuse.taskCreatedAt.toDateString() === yesterday.toDateString())
     renderTodayTask(latesTasks, containerLatestTasks, latestExcuses)
 
     // tareas de hoy.
-    const todayTasks = tasks.filter(task => task.createdAt.getDate() === actualDate.getDate())
+    const todayTasks = tasks.filter(task => task.createdAt.toDateString() === actualDate.toDateString())
     const todayExcuses = excuses.filter(excuse => excuse.taskCreatedAt.toDateString() === actualDate.toDateString())
     renderTodayTask(todayTasks, containerTodayTasks, todayExcuses)
 

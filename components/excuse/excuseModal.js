@@ -1,8 +1,7 @@
 import { EVENTS, emit, on } from "../../utils/events.js";
 import { modalTemplate, openModal, closeModal, onModalShown, onModalHidden } from "../../utils/modal.js";
-import { getTaskByIdLocalStorage, deleteTaskLocalStorage } from "../../services/tasksInlocalStorage.js";
-import { newExcuseLocalStorage } from "../../services/excusesInLocalStorage.js";
-import { Excuse } from "../../models/Excuse.js";
+import { getTaskById } from "../../services/tasksRepository.js";
+import { excuseTask } from "../../services/excusesRepository.js";
 
 const MODAL_ID = 'excuse_modal'
 const MIN_CHARS = 100
@@ -70,7 +69,7 @@ class ExcuseModal extends HTMLElement {
 
     // Carga la tarea y abre el modal.
     open(id) {
-        const task = getTaskByIdLocalStorage(id)
+        const task = getTaskById(id)
         if (!task) return
 
         this.task = task
@@ -104,17 +103,9 @@ class ExcuseModal extends HTMLElement {
             return
         }
 
-        const excuse = new Excuse(
-            this.task.id,
-            this.task.getTitle(),
-            this.task.getPriority(),
-            this.task.getCreatedAt(),
-            this.textArea.value.trim()
-        )
-
-        // Primero guarda la excusa: si falla, la tarea no se pierde.
-        newExcuseLocalStorage(excuse)
-        deleteTaskLocalStorage(this.task.id)
+        // Guarda la excusa y quita la tarea localmente. El servidor hace ambas cosas
+        // en una sola transaccion cuando se sincroniza.
+        const excuse = excuseTask(this.task, this.textArea.value.trim())
 
         // Avisa a las listas y estadisticas.
         emit(EVENTS.TASK_DELETED, excuse)

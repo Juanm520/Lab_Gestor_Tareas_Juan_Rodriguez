@@ -2,7 +2,7 @@ import { EVENTS, emit, on } from "../../utils/events.js";
 import { modalTemplate, openModal, closeModal, onModalShown, onModalHidden } from "../../utils/modal.js";
 import { taskFormTemplate, setupTaskForm } from "../taskForm/taskForm.js";
 import { dataNewTask } from "./newTaskComponent.js";
-import { newTaskLocalStorage } from "../../services/tasksInlocalStorage.js";
+import { createTask } from "../../services/tasksRepository.js";
 
 const MODAL_ID = 'new_task_modal'
 const FORM_PREFIX = 'new_task'
@@ -54,9 +54,9 @@ class NewTaskModal extends HTMLElement {
             return
         }
 
-        // Crea la task apartir de la clase Task y la aloja en LocalStorage.
+        // Crea la task apartir de la clase Task. Se guarda localmente y se envia al servidor.
         const newTask = dataNewTask(this.taskForm.form)
-        newTaskLocalStorage(newTask)
+        createTask(newTask)
 
         // Avisa a los demas componentes que hay una tarea nueva.
         emit(EVENTS.TASK_CREATED, newTask)

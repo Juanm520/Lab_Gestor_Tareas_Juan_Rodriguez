@@ -1,5 +1,5 @@
 import { badgeStatusColor, priorityColor } from "../../utils/tasksDataDecorators.js";
-import { updateTaskLocalStorage } from "../../services/tasksInlocalStorage.js";
+import { updateTaskStatus } from "../../services/tasksRepository.js";
 import { EVENTS, emit } from "../../utils/events.js";
 import { Excuse } from "../../models/Excuse.js";
 
@@ -110,7 +110,7 @@ function renderTaskCard(task) {
     // Listener cambio de estado de la tarea.
     divTaks.querySelector('[data-task-status]').addEventListener('click', () => {
         task.toggleTaskStatus()
-        updateTaskLocalStorage(task)
+        updateTaskStatus(task)
         emit(EVENTS.TASK_UPDATED, task)
     })
 
