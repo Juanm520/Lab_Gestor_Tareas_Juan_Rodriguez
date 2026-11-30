@@ -1,16 +1,16 @@
-import { getTasksLocalStorage } from "../../services/tasksInlocalStorage.js";
-import { getExcusesLocalStorage } from "../../services/excusesInLocalStorage.js";
+import { getTasks } from "../../services/tasksRepository.js";
+import { getExcuses } from "../../services/excusesRepository.js";
 
 // Calcula las estadisticas de las tareas creadas hoy.
 export function statsController(statsHTML) {
     const actualDate = new Date()
 
     // Tareas de hoy (compara dia, mes y año).
-    const todayTasks = getTasksLocalStorage()
+    const todayTasks = getTasks()
         .filter(task => task.createdAt.toDateString() === actualDate.toDateString())
 
     // Excusas de hoy: tareas eliminadas, cuentan como no hechas.
-    const todayExcuses = getExcusesLocalStorage()
+    const todayExcuses = getExcuses()
         .filter(excuse => excuse.taskCreatedAt.toDateString() === actualDate.toDateString())
 
     const total = todayTasks.length + todayExcuses.length

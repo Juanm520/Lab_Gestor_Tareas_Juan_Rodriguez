@@ -52,12 +52,16 @@ class Tasks extends HTMLElement {
 
         // Refresca cuando se elimina una tarea con excusa.
         this.offTaskDeleted = on(EVENTS.TASK_DELETED, () => this.render())
+
+        // Refresca cuando llegan datos del servidor.
+        this.offDataSynced = on(EVENTS.DATA_SYNCED, () => this.render())
     }
 
     disconnectedCallback() {
         this.offTaskCreated?.()
         this.offTaskUpdated?.()
         this.offTaskDeleted?.()
+        this.offDataSynced?.()
     }
 
     render() {

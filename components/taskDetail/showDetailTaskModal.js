@@ -1,7 +1,7 @@
 import { EVENTS, emit, on } from "../../utils/events.js";
 import { modalTemplate, openModal, closeModal, onModalShown, onModalHidden } from "../../utils/modal.js";
 import { taskFormTemplate, setupTaskForm } from "../taskForm/taskForm.js";
-import { updateTaskLocalStorage, getTaskByIdLocalStorage } from "../../services/tasksInlocalStorage.js";
+import { updateTaskFields, getTaskById } from "../../services/tasksRepository.js";
 import { badgeStatusColor } from "../../utils/tasksDataDecorators.js";
 import { Task } from "../../models/Task.js";
 
@@ -112,7 +112,7 @@ class ShowDetailTaskModal extends HTMLElement {
 
     // Carga la tarea y abre el modal en modo vista.
     open(id) {
-        const task = getTaskByIdLocalStorage(id)
+        const task = getTaskById(id)
         if (!task) return
 
         this.task = task
@@ -187,7 +187,7 @@ class ShowDetailTaskModal extends HTMLElement {
             return
         }
 
-        updateTaskLocalStorage(editedTask)
+        updateTaskFields(editedTask)
 
         // Avisa a las listas y estadisticas que la tarea cambio.
         emit(EVENTS.TASK_UPDATED, editedTask)
