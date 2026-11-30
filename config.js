@@ -1,7 +1,7 @@
 // Configuracion de la conexion con el backend.
 
 // URL base de la API (Spring Boot).
-export const API_BASE_URL = 'https://gestor-de-tareas-backend-ou3r.onrender.com'
+export const API_BASE_URL = 'https://gestor-de-tareas-backend-ou3r.onrender.com/api'
 
 // Tiempo maximo de espera de una peticion antes de considerarla sin conexion.
 export const REQUEST_TIMEOUT_MS = 8000
